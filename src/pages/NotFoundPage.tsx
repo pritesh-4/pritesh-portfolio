@@ -16,7 +16,7 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
 
   return (
     <PlateLayout title="Not found" currentRoute="" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
-      <PlateHero title="Not here" characterId="makoto" lead="There is no page at this address. The menu has every section.">
+      <PlateHero title="Not here" card="moon" lead="There is no page at this address. The menu has every section.">
         <button type="button" className="pl-button" onClick={onBackToMenu}>
           <span>Back to the menu</span>
         </button>

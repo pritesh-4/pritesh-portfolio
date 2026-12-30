@@ -82,7 +82,7 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
 
   return (
     <PlateLayout title="System" currentRoute="/system" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
-      <PlateHero title="System" characterId="koromaru" lead="Sound, motion and artwork. Your choices are kept in this browser." />
+      <PlateHero title="System" card="wheelOfFortune" lead="Sound, motion and artwork. Your choices are kept in this browser." />
 
       <section className="pl-deep" aria-label="Settings">
         <div className="pl-wrap">

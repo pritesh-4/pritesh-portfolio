@@ -4,8 +4,8 @@
 All characters, logos, music, trademarks, and visual designs of **Persona 3 Reload** are the intellectual property of **ATLUS Co., Ltd.** and **SEGA Corporation**.
 
 This repository contains:
-1. **Acquired Official Character Artwork**: Retrieved from the public official SEGA Asia portal for educational, prototype, and evaluation purposes.
-2. **Presentation Key Visuals & References**: High-resolution promotional key art and UI design references.
+1. **Public-domain tarot cards and star chart** (`/assets/arcana/`): sources in `docs/ASSET_MANAGEMENT.md`. The official character art was removed.
+2. **One official key visual**, on the title screen and the Persona page.
 3. **Original Synthesized Audio Test Assets**: 100% original, non-sampled audio cues and ambient background bed created explicitly for interactive UI testing without infringing game audio copyrights.
 
 ---
@@ -14,9 +14,8 @@ This repository contains:
 
 | Asset Group | Count | Physical Files | Current Permission Status | Deployment Recommendation |
 |---|---|---|---|---|
-| **Characters (S.E.E.S. 10 Members)** | 10 WebP | Present (Local) | **REFERENCE ONLY** | Keep local for development/portfolio demo. Obtain written permission from SEGA/ATLUS prior to public commercial hosting. |
-| **Promotional Key Visuals** | 2 PNG/JPG | Present (Local) | **PERMISSION REQUIRED** | Official promotional assets from SEGA press server. Permitted for local reference and UI evaluation. |
-| **UI Interface References** | 3 PNG/JPG | Present (Local) | **USER-PROVIDED / REFERENCE ONLY** | Screen composition & arc menu blueprints. Used strictly as visual layout targets. |
+| **Tarot cards and star chart** | 10 WebP | Tracked | **PUBLIC DOMAIN** | Free to host and change. |
+| **Promotional Key Visual** | 1 PNG | Present (Local) | **PERMISSION REQUIRED** | Official promotional assets from SEGA press server. Permitted for local reference and UI evaluation. |
 | **Synthesized Audio SFX** | 5 WAV | Present (Local) | **APPROVED FOR WEBSITE USE** | Original procedural audio created for this project. Safe for web hosting. |
 | **Ambient BGM Placeholder** | 2 WAV | Present (Local) | **APPROVED FOR WEBSITE USE** | Original 24-second ambient loop. Not Persona 3 music; safe for web hosting. |
 | **Official Persona 3 Reload OST** | 0 Files | Omitted (Policy) | **PERMISSION REQUIRED** | Strictly unbundled. Master & sync licensing required before distributing commercial game soundtrack tracks. |

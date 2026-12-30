@@ -24,7 +24,7 @@ There is no unit-test framework and no way to run a single test. `npm test` runs
 
 **Internal pages** all wrap their content in `components/layout/PlateLayout.tsx`, which supplies the header (back arrow, sections, music, settings), Esc handling and the button to the next section. They are built from `components/shared/Plate*.tsx` and `styles/plate.css`; the rules are in `DESIGN.md`. Page content comes from `src/data/*Data.ts` modules; pages hold layout only, and copy lives in data files. Keyboard navigation for the main menu is in `hooks/useMenuNavigation.ts`; `hooks/useFocusTrap.ts` handles modal focus (finale, status window, picture viewer).
 
-**Asset resolution**: components never use raw paths. `config/personaAssets.ts` (characters, backgrounds, audio) and `config/menuArtConfig.ts` (the menu's sky and portrait framing) map keys to `public/assets/persona3/...`. Menu items name their character by `characterId`; the scene behind it is the same for every section. See `docs/ASSET_MANAGEMENT.md`.
+**Asset resolution**: components never use raw paths. `config/personaAssets.ts` (key art, audio) and `config/arcanaCards.ts` (tarot cards, star chart, clouds) map keys to `public/assets/...`. Menu items and `PlateHero` name their tarot card by `card`; the scene behind it is the same for every section. See `docs/ASSET_MANAGEMENT.md`.
 
 **Audio** is one context (`context/AudioProvider.tsx`, typed in `AudioContextValue.ts`, consumed via `hooks/useAudioContext.ts`) exposing `playBgm` / `playSfx`. The same context also holds the persisted system settings (volumes, mute, reduced motion) that `SystemPage` and `MusicControl` read and write.
 

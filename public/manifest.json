@@ -4,15 +4,10 @@
   "description": "Interactive developer portfolio inspired by the visual design and soundscape of Persona 3 Reload.",
   "icons": [
     {
-      "src": "./favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any",
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./assets/persona3/characters/thumbnails/makoto-yuki-thumb.webp",
-      "type": "image/webp",
-      "sizes": "240x320"
     }
   ],
   "start_url": "./",

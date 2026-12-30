@@ -40,7 +40,7 @@ export function saveStoredSettings(settings: SystemSettings): void {
 export const SYSTEM_INFO = {
   engine: 'React 19 + Vite 8 + Framer Motion',
   developer: 'Pritesh Kumar Jena',
-  legalNotice: 'Persona 3 Reload and related trademarks, artwork, and audio cues are intellectual property of SEGA / ATLUS. This portfolio is an independent non-commercial personal tribute demonstrating frontend engineering capabilities.',
+  legalNotice: 'The key art on the title screen and the Persona page, and the Persona 3 Reload name, belong to SEGA / ATLUS. The tarot cards are the public-domain 1909 Rider-Waite deck drawn by Pamela Colman Smith, and the star chart is by Andreas Cellarius (1660); both are recoloured. This portfolio is an independent non-commercial personal tribute demonstrating frontend engineering capabilities.',
   audioSpecs: 'Web Audio / HTMLAudio (22.05 kHz 16-bit WAV fallback)'
 };
 

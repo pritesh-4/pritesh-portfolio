@@ -38,7 +38,7 @@ An interactive, game-inspired developer portfolio built with **React 19**, **Typ
 - **Vertical Curved Arc Navigation**: 7 primary menu destinations (`PERSONA`, `SKILL`, `EQUIP`, `EXPERIENCE`, `QUEST`, `STATS`, `SOCIAL LINK`) positioned along a vertical SVG quadratic Bézier curve:
   $$\mathbf{B}(t) = (1-t)^2 P_0 + 2(1-t)t P_1 + t^2 P_2$$
   featuring horizontal skewed plates (`skewX(-14deg)`), crimson offset accents, and a travelling SVG arc marker, while the 8th destination (`SYSTEM`) sits cleanly in a persistent compact HUD gear button.
-- **Dynamic Character & Presentation Artwork**: Coordinates official character renders with per-section cropped artwork across all sections plus a Dark Hour theme toggle.
+- **Tarot Artwork**: Each section has its own card from the public-domain 1909 Rider-Waite deck, recoloured to the theme, plus a Dark Hour theme toggle.
 - **Surrounding HUD System**:
   - Top-right date, moon phase (press it for the Dark Hour theme) and compendium progress.
   - Top-left `MusicControl` toggle alongside the persistent `SYSTEM` (`008`) HUD gear button.
@@ -48,21 +48,21 @@ An interactive, game-inspired developer portfolio built with **React 19**, **Typ
 
 Every section is built with its own distinctive Persona 3 Reload interface concept:
 
-1. **PERSONA (`/about`, ID 001)**: Character Profile / Personnel Database File 001. Features Makoto Yuki artwork, S-rank combat/engineering attribute matrix, personal narrative bio, and core engineering directives.
-2. **SKILL (`/tools`, ID 002 — legacy `/skills` redirects here)**: Technical Toolkit & Competencies. Features Aigis artwork, category filter tabs, and an interactive item inspection panel.
-3. **EQUIP (`/resume`, ID 003)**: Progression & Equipment. Features Akihiko Sanada artwork, dual-mode progression timeline vs. RPG equipment loadout view, project provenance, and zero-dependency resume PDF export.
+1. **PERSONA (`/about`, ID 001)**: Character Profile / Personnel Database File 001. Features the official key art, S-rank combat/engineering attribute matrix, personal narrative bio, and core engineering directives.
+2. **SKILL (`/tools`, ID 002 — legacy `/skills` redirects here)**: Technical Toolkit & Competencies. Features The Magician tarot card, category filter tabs, and an interactive item inspection panel.
+3. **EQUIP (`/resume`, ID 003)**: Progression & Equipment. Features The Hierophant tarot card, dual-mode progression timeline vs. RPG equipment loadout view, project provenance, and zero-dependency resume PDF export.
 4. **EXPERIENCE (`/experience`, ID 004)**: Field Record & Achievements. Professional activities, leadership, research and achievement records.
-5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features Shinjiro Aragaki artwork, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., ORBIT, and the team project ROGUELENS) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
-6. **STATS (`/stats`, ID 006)**: Developer Telemetry & GitHub Activity. Features Fuuka Yamagishi artwork, real-time GitHub API integration (`pritesh-4`), public repo metrics, language matrix distribution bars, and fallback caching.
-7. **SOCIAL LINK (`/contact`, ID 007)**: Communication Terminal. Features Yukari Takeba artwork, frequency link cards (GitHub, LinkedIn, Email, Chronicles of Fate), one-click copy email with visual toast, and external links.
-8. **SYSTEM (`/system`, ID 008)**: In-Game Configuration Menu. Features Koromaru artwork, real functional controls for BGM/SFX volumes, mute, reduced motion, artwork dimmer, and factory reset, all persisted in `localStorage`.
+5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features The Hermit tarot card, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., ORBIT, and the team project ROGUELENS) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
+6. **STATS (`/stats`, ID 006)**: Developer Telemetry & GitHub Activity. Features the Justice tarot card, real-time GitHub API integration (`pritesh-4`), public repo metrics, language matrix distribution bars, and fallback caching.
+7. **SOCIAL LINK (`/contact`, ID 007)**: Communication Terminal. Features the Three of Cups tarot card, frequency link cards (GitHub, LinkedIn, Email, Chronicles of Fate), one-click copy email with visual toast, and external links.
+8. **SYSTEM (`/system`, ID 008)**: In-Game Configuration Menu. Features the Wheel of Fortune tarot card, real functional controls for BGM/SFX volumes, mute, reduced motion, artwork dimmer, and factory reset, all persisted in `localStorage`.
 9. **404 Anomaly Fallback (`*`)**: Themed Dark Hour anomaly screen with quick retreat to command hub.
 10. **Audio Continuity**: Continuous background music across all internal pages with an overarching `AudioProvider` singleton.
 
 ### 3. Visual Polish, UX Refinement & Production Optimization (Phase 3)
 
 - **Mobile Curved Arc Navigation**: the same Bézier arc with all 7 destinations visible at once on phones; one tap opens a section
-- **Menu art (`menuArtConfig.ts`)**: one night scene for every section: drifting clouds, tonight's real moon behind the character, and the waterline from the inner pages. Only the character changes.
+- **Menu art (`arcanaCards.ts`)**: one night scene for every section: drifting clouds, tonight's real moon and a turning star chart behind the card, and the waterline from the inner pages. Only the card changes.
 - **Audio Channel Decoupling & SFX Throttling**: Independent BGM vs. UI SFX controls so muting music never silences clicks. SFX throttle cache (70ms hover, 45ms select) prevents audio clipping.
 - **Route-Level Code Splitting**: All internal routes dynamic loaded via `React.lazy()` with `<Suspense fallback={<P3RLoader />}>`, dropping initial bundle transfer to 137 kB gzipped.
 - **In-Game Reduced Motion & Accessibility**: CSS overrides halt transforms and transitions instantly when enabled. Zero horizontal scroll overflow across all 9 target viewports.
@@ -159,7 +159,7 @@ src/
 │   ├── menu/             # Curved arc navigation & selection modal
 │   ├── hud/              # Player status, context card, hints, audio control
 │   ├── layout/           # PlateLayout, the shell every page uses
-│   └── shared/           # Character stage backdrop & diagonal slash wipe
+│   └── shared/           # Tarot card, menu backdrop & diagonal slash wipe
 ├── context/              # AudioProvider & AudioContextValue (persistent state)
 ├── config/               # Centralized typed personaAssets registry
 ├── data/                 # Typed content models (profile, skills, experience, projects, inventory, social, system)
@@ -176,6 +176,6 @@ src/
 
 All characters, trademarks, logos, and visual designs of **Persona 3 Reload** are the intellectual property of **ATLUS Co., Ltd.** and **SEGA Corporation**.
 
-- **Character Artwork & Backdrops**: Official character renders and background compositions remain local for non-commercial portfolio demonstration under `REFERENCE ONLY` attribution; replacement with original commissioned illustrations can be performed cleanly via [`src/config/personaAssets.ts`](./src/config/personaAssets.ts).
+- **Official key art**: one picture, on the title screen and the Persona page, used under `PERMISSION REQUIRED` attribution. Everything else is public domain or original: see [`docs/ASSET_MANAGEMENT.md`](./docs/ASSET_MANAGEMENT.md).
 - **Social Share Artwork**: `public/og-image.png` is a 1200 × 630 capture of the main menu scene with the name in place of the menu. It shows no photo of the developer.
 - **Audio Compliance**: `public/assets/persona3/audio/bgm/colour-your-night.mp3` is gitignored and NOT distributed in this repository. When absent, `AudioProvider` automatically switches to the original synthesized ambient track (`bgm-ambient-test.wav`) and updates displayed track metadata accordingly. UI sound cues are original procedural WAVs.

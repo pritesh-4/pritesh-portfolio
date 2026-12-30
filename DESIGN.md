@@ -27,9 +27,15 @@ Tokens are in `src/styles/theme.css`. The hidden Dark Hour only swaps the two bl
 - Anything you read sits straight.
 - No cards inside cards, and no borders to separate text. Use space.
 
+## Art
+
+- Every section has one tarot card (`TarotCard`), in front of the star chart. The cards are public domain and use only the theme's colours.
+- The official key art appears twice: the title screen and the Persona page. Add no other official art.
+
 ## Motion
 
 - One big move per page: `PlateSheet` opens from a slanted plate into the white page.
+- The card turns over once when it changes; the chart behind it turns slowly.
 - Selections snap (about 200ms). `Waterline` drifts behind them.
 - No typewriter text and no fade on every block.
 - Reduced motion shows the finished state.
@@ -37,7 +43,6 @@ Tokens are in `src/styles/theme.css`. The hidden Dark Hour only swaps the two bl
 ## Navigation
 
 - `PlateLayout` carries the header: back arrow, sections, music, settings. No tabs inside a page.
-- A small ink mark beside a section means it has not been opened yet. No popups.
 - Every page ends with one button to the next unopened section.
 
 ## Content

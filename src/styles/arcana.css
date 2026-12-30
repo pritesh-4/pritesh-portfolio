@@ -1,0 +1,65 @@
+/* Tarot card and star chart: the art of the main menu and the page heroes.
+   The parent sets --card-h; everything is sized from it. */
+
+.arcana {
+  position: absolute;
+  height: var(--card-h);
+  aspect-ratio: 760 / 1288;
+  perspective: 1400px;
+}
+
+.arcana-chart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--card-h) * 1.22);
+  max-width: none;
+  margin: calc(var(--card-h) * -0.61) 0 0 calc(var(--card-h) * -0.61);
+  opacity: calc(0.94 * var(--p3r-artwork-intensity, 0.85));
+  animation: arcanaChartTurn 240s linear infinite;
+}
+
+.arcana-tilt {
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateZ(6deg) rotateY(calc(var(--px, 0) * 12deg)) rotateX(calc(var(--py, 0) * -8deg));
+}
+
+.arcana-card {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: arcanaTurnOver 640ms var(--ease-out-expo) backwards;
+}
+
+.arcana-face,
+.arcana-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--card-h) * 0.022);
+  backface-visibility: hidden;
+  box-shadow: 0 calc(var(--card-h) * 0.03) calc(var(--card-h) * 0.07) rgb(3 11 25 / 0.45);
+}
+
+.arcana-back {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: calc(var(--card-h) * 0.02) solid var(--plate);
+  background: var(--ink);
+  transform: rotateY(180deg);
+}
+
+.arcana-back img {
+  height: 62%;
+}
+
+@keyframes arcanaTurnOver {
+  from { transform: translateX(18%) rotateY(-180deg); }
+}
+
+@keyframes arcanaChartTurn {
+  to { transform: rotate(360deg); }
+}

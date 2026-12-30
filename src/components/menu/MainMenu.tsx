@@ -8,11 +8,10 @@ import { MenuMoon } from './MenuMoon';
 import { CalendarHud } from '../hud/CalendarHud';
 import { MusicControl } from '../hud/MusicControl';
 import { SystemGearButton } from '../hud/SystemGearButton';
-import { CharacterBackdrop } from '../shared/CharacterBackdrop';
+import { MenuBackdrop } from '../shared/MenuBackdrop';
 import { SeaOfSouls } from '../shared/SeaOfSouls';
 import { usePointerParallax } from '../../hooks/usePointerParallax';
-import { PERSONA_CHARACTERS } from '../../config/personaAssets';
-import { getCutout } from '../../lib/cutout';
+import { ARCANA_CARDS } from '../../config/arcanaCards';
 import '../../styles/plate.css';
 import '../../styles/menu.css';
 
@@ -39,12 +38,11 @@ export const MainMenu: FC<MainMenuProps> = ({
     }
   });
 
-  // Cut out the whole cast up front, one at a time, so no switch shows an empty scene
+  // Load the whole deck up front, so no card turns over blank
   useEffect(() => {
-    void MENU_ITEMS.reduce<Promise<unknown>>(
-      (queue, { characterId }) => queue.then(() => getCutout(PERSONA_CHARACTERS[characterId].path)),
-      Promise.resolve()
-    );
+    MENU_ITEMS.forEach(({ card }) => {
+      new Image().src = ARCANA_CARDS[card];
+    });
   }, []);
 
   const handleHover = useCallback(() => {
@@ -119,11 +117,11 @@ export const MainMenu: FC<MainMenuProps> = ({
       role="main"
       aria-label="Main Portfolio Menu"
     >
-      <CharacterBackdrop characterId={activeItem.characterId}>
+      <MenuBackdrop card={activeItem.card}>
         {/* Its own moon is kept below the frame: MenuMoon draws the only one */}
         <SeaOfSouls mode="overlay" moon={[0.78, -1]} horizon={0.18} intensity={0.6} motes={200} />
         <MenuMoon darkHourActive={isDarkHour} onToggleDarkHour={handleToggleDarkHour} />
-      </CharacterBackdrop>
+      </MenuBackdrop>
 
       <div className="p3r-menu-plane" aria-hidden="true" />
       <h1 className="sr-only">Main menu</h1>

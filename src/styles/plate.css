@@ -318,13 +318,10 @@
   clip-path: polygon(calc(76cqh * 0.25) 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.pl-hero-panel img {
-  position: absolute;
-  top: 4%;
-  right: 0;
-  height: 132%;
-  max-width: none;
-  animation: plFigureIn 620ms var(--ease-out-expo) backwards;
+.pl-hero-panel .arcana {
+  --card-h: 60cqh;
+  top: 4cqh;
+  right: 14%;
 }
 
 @keyframes plTitleIn {
@@ -337,13 +334,6 @@
 @keyframes plPanelIn {
   from {
     transform: translateX(100%);
-  }
-}
-
-@keyframes plFigureIn {
-  from {
-    transform: translateX(28%);
-    opacity: 0;
   }
 }
 
@@ -736,8 +726,10 @@ a.pl-button {
     clip-path: polygon(calc(42cqh * 0.25) 0, 100% 0, 100% 100%, 0 100%);
   }
 
-  .pl-hero-panel img {
-    height: 140%;
+  .pl-hero-panel .arcana {
+    --card-h: 34cqh;
+    top: 2cqh;
+    right: 22%;
   }
 }
 

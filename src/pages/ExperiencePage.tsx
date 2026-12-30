@@ -75,7 +75,7 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({ onNavigate, onBackToMe
     <PlateLayout title="Experience" currentRoute="/experience" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
       <PlateHero
         title="Experience"
-        characterId="mitsuru"
+        card="chariot"
         lead="The roles, communities and pursuits that shape my work beyond the code."
       />
 

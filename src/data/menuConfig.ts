@@ -1,10 +1,22 @@
+/** The tarot cards of config/arcanaCards.ts. Named here because the build script also loads this file. */
+export type ArcanaId =
+  | 'fool'
+  | 'magician'
+  | 'hierophant'
+  | 'chariot'
+  | 'hermit'
+  | 'justice'
+  | 'threeOfCups'
+  | 'wheelOfFortune'
+  | 'moon';
+
 export interface MenuItemConfig {
   id: string;
   label: string;
   sublabel: string;
   description: string;
   route: string;
-  characterId: string;
+  card: ArcanaId;
 }
 
 /**
@@ -18,7 +30,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Identity and profile',
     description: 'Who I am, what I study, and how I approach the work.',
     route: '/about',
-    characterId: 'makoto',
+    card: 'fool',
   },
   {
     id: 'item',
@@ -26,7 +38,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Technical toolkit',
     description: 'The languages, frameworks and AI tools I use, and which projects used them.',
     route: '/tools',
-    characterId: 'aigis',
+    card: 'magician',
   },
   {
     id: 'equip',
@@ -34,7 +46,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Education and résumé',
     description: 'My degree at NIT Rourkela, my résumé, and the projects in order.',
     route: '/resume',
-    characterId: 'akihiko',
+    card: 'hierophant',
   },
   {
     id: 'experience',
@@ -42,7 +54,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Work, community and research',
     description: 'AI engineering at HoardSpace, open source, hackathons and research.',
     route: '/experience',
-    characterId: 'mitsuru',
+    card: 'chariot',
   },
   {
     id: 'quest',
@@ -50,7 +62,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Project archive',
     description: 'Seven projects: the problem, the architecture, and what is still unfinished.',
     route: '/projects',
-    characterId: 'shinjiro',
+    card: 'hermit',
   },
   {
     id: 'stats',
@@ -58,7 +70,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'GitHub activity',
     description: 'Live GitHub numbers and a calendar of what I built when.',
     route: '/stats',
-    characterId: 'fuuka',
+    card: 'justice',
   },
   {
     id: 'social',
@@ -66,7 +78,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     sublabel: 'Contact',
     description: 'Email me, or find me on GitHub, LinkedIn and X.',
     route: '/contact',
-    characterId: 'yukari',
+    card: 'threeOfCups',
   },
 ];
 
@@ -80,7 +92,7 @@ export const SYSTEM_MENU_ITEM: MenuItemConfig = {
   sublabel: 'Settings and audio',
   description: 'Volume, sound effects, reduced motion and artwork intensity.',
   route: '/system',
-  characterId: 'koromaru',
+  card: 'wheelOfFortune',
 };
 
 export const ALL_MENU_DESTINATIONS: MenuItemConfig[] = [

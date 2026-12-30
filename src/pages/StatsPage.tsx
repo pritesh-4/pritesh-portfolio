@@ -326,7 +326,7 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
     <PlateLayout title="Stats" currentRoute="/stats" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
       <PlateHero
         title="Stats"
-        characterId="fuuka"
+        card="justice"
         lead="GitHub numbers, what I can show for each skill, and a calendar of what I built when."
       />
 

@@ -67,7 +67,7 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
     <PlateLayout title="Quest" currentRoute="/projects" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
       <PlateHero
         title="Quest"
-        characterId="shinjiro"
+        card="hermit"
         lead="Seven projects: the problem, the architecture, and what is still unfinished."
       />
       <section className="pl-deep" aria-label="Projects">

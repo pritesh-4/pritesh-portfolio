@@ -18,7 +18,7 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => (
   <PlateLayout title="Equip" currentRoute="/resume" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
     <PlateHero
       title="Equip"
-      characterId="akihiko"
+      card="hierophant"
       lead="My résumé, my degree at NIT Rourkela, and my role in each project."
     >
       <PlateLink button href={RESUME_URL}>Open my résumé</PlateLink>

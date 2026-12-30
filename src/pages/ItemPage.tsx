@@ -21,7 +21,7 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
     <PlateLayout title="Skill" currentRoute="/tools" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
       <PlateHero
         title="Skill"
-        characterId="aigis"
+        card="magician"
         lead={`${INVENTORY_ITEMS.length} tools I work with. Pick one to see what I use it for and which projects it went into.`}
       />
 

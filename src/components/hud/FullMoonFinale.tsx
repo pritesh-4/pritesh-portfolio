@@ -1,7 +1,7 @@
 import { useEffect, type FC } from 'react';
 import { motion } from 'framer-motion';
-import { CutoutPortrait } from '../shared/CutoutPortrait';
-import { PERSONA_CHARACTERS } from '../../config/personaAssets';
+import { ARCANA_CARDS } from '../../config/arcanaCards';
+import { type ArcanaId } from '../../data/menuConfig';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
@@ -13,7 +13,7 @@ interface FullMoonFinaleProps {
   onClose: () => void;
 }
 
-const CUT_INS = ['yukari', 'mitsuru', 'makoto', 'akihiko', 'aigis'];
+const CUT_INS: ArcanaId[] = ['chariot', 'magician', 'fool', 'threeOfCups', 'moon'];
 
 /** All-Out-Attack style payoff, shown once when every section has been opened. */
 export const FullMoonFinale: FC<FullMoonFinaleProps> = ({ total, onContact, onClose }) => {
@@ -50,7 +50,7 @@ export const FullMoonFinale: FC<FullMoonFinaleProps> = ({ total, onContact, onCl
             animate={{ y: 0 }}
             transition={{ delay: 0.06 * i, duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
-            <CutoutPortrait src={PERSONA_CHARACTERS[id].path} alt="" className="p3r-finale-art" />
+            <img src={ARCANA_CARDS[id]} alt="" className="p3r-finale-art" />
           </motion.div>
         ))}
       </div>

@@ -1,6 +1,6 @@
 /* ================================================================
    MAIN MENU: sky plane with the sections fanned on a Bézier rail,
-   white plate on the active one, deep blue behind the character
+   white plate on the active one, deep blue behind the card
    ================================================================ */
 
 .p3r-main-menu-container {
@@ -12,9 +12,9 @@
   --focus: var(--ink);
   --px: 0;
   --py: 0;
-  /* The scene on the right: everything hangs off the character's size and centre */
-  --char-h: min(94vh, 60vw);
-  --char-x: max(81vw, 100vw - var(--char-h) * 0.37);
+  /* The scene on the right: everything hangs off the art's size and centre */
+  --art-h: min(94vh, 60vw);
+  --art-x: max(81vw, 100vw - var(--art-h) * 0.37);
 }
 
 /* Continues the title screen's plane, and covers the logo in the key art */
@@ -196,9 +196,15 @@
 
 @media (max-width: 899px) {
   /* Small enough to stand whole in the wedge the plane leaves open */
+  .p3r-main-menu-container .p3r-backdrop-card {
+    --card-h: calc(var(--art-h) * 0.68);
+    left: calc(100vw - var(--card-h) * 0.72);
+    bottom: calc(var(--art-h) * 0.1);
+  }
+
   .p3r-main-menu-container {
-    --char-h: 42vh;
-    --char-x: calc(100vw - var(--char-h) * 0.17);
+    --art-h: 42vh;
+    --art-x: calc(100vw - var(--art-h) * 0.17);
   }
 
   .p3r-menu-plane {
@@ -248,10 +254,10 @@
 }
 
 /* ================================================================
-   BACKDROP: wallpaper tinted into the deep field, sea, character
+   BACKDROP: clouds over the deep field, sea, tarot card
    ================================================================ */
 
-.p3r-character-backdrop {
+.p3r-menu-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -261,13 +267,13 @@
   transition: background-color 400ms linear;
 }
 
-/* Clouds, tinted into the blue and drifting; the cast below them is masked out */
+/* Clouds drifting over the blue */
 .p3r-backdrop-sky {
   position: absolute;
   inset: 0;
-  mix-blend-mode: luminosity;
+  mix-blend-mode: screen;
   /* Artwork intensity comes from SYSTEM; text on top needs the blue to stay dark */
-  opacity: calc(0.42 * var(--p3r-artwork-intensity, 0.85));
+  opacity: calc(0.3 * var(--p3r-artwork-intensity, 0.85));
   transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0);
   -webkit-mask-image: linear-gradient(180deg, black 30%, transparent 100%);
   mask-image: linear-gradient(180deg, black 30%, transparent 100%);
@@ -277,7 +283,7 @@
 .p3r-backdrop-sky > div {
   position: absolute;
   inset: 0 -12vw 0 0;
-  background: 0 0 / max(245vw, 395vh) auto no-repeat;
+  background: 0 0 / cover no-repeat;
   animation: p3rSkyDrift 70s ease-in-out infinite alternate;
 }
 
@@ -285,12 +291,12 @@
   to { transform: translateX(-12vw); }
 }
 
-/* The moon sits behind the head and shows on its left, toward the menu */
+/* The moon sits behind the card and shows on its left, toward the menu */
 .p3r-menu-moon {
   position: absolute;
-  left: calc(var(--char-x) - var(--char-h) * 0.03);
-  bottom: calc(var(--char-h) * 0.59);
-  width: calc(var(--char-h) * 0.7);
+  left: calc(var(--art-x) - var(--art-h) * 0.03);
+  bottom: calc(var(--art-h) * 0.59);
+  width: calc(var(--art-h) * 0.7);
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% 50%;
@@ -321,31 +327,18 @@
   opacity: 0.42;
 }
 
-/* The cast member for the active section, standing in the water */
-.p3r-backdrop-char-stage {
+/* The tarot card for the active section, in front of the moon */
+.p3r-backdrop-card {
+  --card-h: calc(var(--art-h) * 0.8);
   position: absolute;
-  left: var(--char-x);
-  /* Sunk a little, so the water covers where the art is cropped */
-  bottom: calc(var(--char-h) * -0.04);
-  height: var(--char-h);
-  transform:
-    translateX(calc(-50% + var(--shift) * 100%))
-    translate3d(calc(var(--px) * 16px), calc(var(--py) * 8px), 0);
+  left: calc(var(--art-x) - var(--card-h) * 0.295);
+  bottom: calc(var(--art-h) * 0.12);
+  height: var(--card-h);
+  transform: translate3d(calc(var(--px) * 16px), calc(var(--py) * 8px), 0);
 }
 
-/* Some of the art is cropped at its left edge, so that side is feathered.
-   The bottom crop is under the water and the right crop is off-screen. */
-.p3r-backdrop-char-img {
-  height: 100%;
-  width: auto;
-  max-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 12%);
-  mask-image: linear-gradient(90deg, transparent 0, black 12%);
-  animation: p3rCutoutEnter 350ms var(--ease-out-expo);
-}
-
-@keyframes p3rCutoutEnter {
-  from { opacity: 0; translate: 60px 0; }
+.p3r-dark-hour-active .p3r-backdrop-card {
+  filter: sepia(0.5) hue-rotate(55deg) brightness(0.85);
 }
 
 /* ================================================================
@@ -361,7 +354,7 @@
   gap: 4px;
 }
 
-/* In the open water beside the plane's edge, clear of the character */
+/* In the open water beside the plane's edge, clear of the card */
 .p3r-menu-status-hud {
   position: absolute;
   top: clamp(16px, 3vh, 32px);
@@ -406,6 +399,3 @@
   --field-deep: #0a6a48;
 }
 
-.p3r-dark-hour-active .p3r-backdrop-char-img {
-  filter: sepia(0.5) hue-rotate(55deg) brightness(0.85);
-}

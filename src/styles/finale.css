@@ -30,9 +30,10 @@
 
 .p3r-finale-art {
   position: absolute;
-  top: 3%;
+  /* Larger than the strip, so the card's white edge stays outside it */
+  top: -6%;
   left: 50%;
-  height: 100%;
+  height: 112%;
   width: auto;
   max-width: none;
   transform: translateX(-50%) skewX(10deg);

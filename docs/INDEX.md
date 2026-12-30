@@ -13,20 +13,16 @@ Welcome to the documentation hub for the **Persona 3 Reload Portfolio** project.
 | [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md)                                                    | System architecture, state machine, curve math & component hierarchy    | Frontend Engineers &bull; UI Architects    |
 | [`docs/ASSET_MANAGEMENT.md`](./ASSET_MANAGEMENT.md)                                            | Asset provenance, acquisition notes, copyright clearance & audio policy | Asset Pipeline Engineers &bull; Legal      |
 | [`docs/REVIEW_PASS_REPORT.md`](./REVIEW_PASS_REPORT.md)                                        | Engineering review pass changes, test evidence & decision proposals     | Maintainers &bull; Portfolio Owner         |
-| [`ASSET_VALIDATION_REPORT.md`](../public/assets/persona3/manifests/ASSET_VALIDATION_REPORT.md) | Automated binary verification report for bundled physical media assets  | Pipeline Verification &bull; QA            |
 
 ---
 
 ## 2. Media Manifests & Rights Registers
 
-All production media is stored locally in [`public/assets/persona3/`](../public/assets/persona3/).
+Media is stored in [`public/assets/arcana/`](../public/assets/arcana/) and [`public/assets/persona3/`](../public/assets/persona3/).
 
 | Manifest File                                                                                                     | Format   | Description                                                                 |
 | ----------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
-| [`public/assets/persona3/manifests/assets.json`](../public/assets/persona3/manifests/assets.json)                 | JSON     | Machine-readable registry of all characters, backgrounds, and audio files   |
-| [`public/assets/persona3/manifests/asset-inventory.csv`](../public/assets/persona3/manifests/asset-inventory.csv) | CSV      | Spreadsheet inventory recording byte sizes, resolutions, formats, and URLs  |
 | [`public/assets/persona3/manifests/rights-register.md`](../public/assets/persona3/manifests/rights-register.md)   | Markdown | Intellectual property ownership, SEGA guidelines, and usage boundaries      |
-| [`public/assets/persona3/asset-gallery.html`](../public/assets/persona3/asset-gallery.html)                       | HTML     | Live media browser for inspecting all acquired artwork and audio in browser |
 
 ---
 

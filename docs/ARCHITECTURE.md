@@ -23,14 +23,14 @@ stateDiagram-v2
 ### State Definitions
 
 1. **`boot` (`BootSequence.tsx`)**:
-   - Executes asset preloading (`p3r-main-key-art.png`, `makoto-yuki.webp`, thumbnails).
+   - Executes asset preloading (`p3r-main-key-art.png`, `fool.webp`).
    - Animates system initialization text logs.
    - Respects user skip triggers (<kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>).
 2. **`title` (`TitleScreen.tsx`)**:
    - Renders 1080p full-screen presentation artwork with atmospheric vignette overlays.
    - Listens for the user's initial interaction gesture to satisfy browser autoplay restrictions.
 3. **`menu` (`MainMenu.tsx`)**:
-   - Full interactive game UI hosting the curved arc navigation, dynamic character backdrop, profile HUD, context panels, and audio controls.
+   - Full interactive game UI hosting the curved arc navigation, tarot card backdrop, profile HUD, context panels, and audio controls.
 
 ---
 
@@ -110,8 +110,7 @@ The interface uses strict CSS stacking context separation to achieve atmospheric
 
 | Z-Index Layer   | Components                                        | Purpose                                     |
 | --------------- | ------------------------------------------------- | ------------------------------------------- |
-| `z-index: 0`    | `CharacterBackdrop` (Wallpaper + Gradient + Grid) | Full-screen presentation artwork            |
-| `z-index: 10`   | `CharacterBackdrop` (Character Cutout Stage)      | Focal character cutout aligned on right     |
+| `z-index: 0`    | `MenuBackdrop` (clouds, sea, moon, tarot card)    | Night scene on the right                    |
 | `z-index: 20`   | `ArcNavigation`                                   | SVG guide path and slanted selection plates |
 | `z-index: 40`   | `ContextPanel`                                    | Selected command descriptions               |
 | `z-index: 50`   | `ProfileStatus`, `MusicControl`                   | Surrounding HUD interface components        |

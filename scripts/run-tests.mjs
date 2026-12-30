@@ -28,37 +28,16 @@ console.log('============================================================\n');
 console.log('[1/5] Auditing Physical Production Media Assets...');
 const publicAssets = path.join(rootDir, 'public', 'assets', 'persona3');
 
-const expectedCharacters = [
-  'makoto-yuki.webp',
-  'yukari-takeba.webp',
-  'junpei-iori.webp',
-  'akihiko-sanada.webp',
-  'mitsuru-kirijo.webp',
-  'fuuka-yamagishi.webp',
-  'koromaru.webp',
-  'aigis.webp',
-  'ken-amada.webp',
-  'shinjiro-aragaki.webp',
-];
-
-expectedCharacters.forEach((char) => {
-  const charPath = path.join(publicAssets, 'characters', char);
-  const exists = fs.existsSync(charPath) && fs.statSync(charPath).size > 1000;
-  assert(`Character cutout present & valid: ${char}`, exists);
+const arcanaDir = path.join(rootDir, 'public', 'assets', 'arcana');
+const arcanaFiles = ['fool', 'magician', 'hierophant', 'chariot', 'hermit', 'justice', 'three-of-cups', 'wheel-of-fortune', 'moon', 'star-chart', 'clouds'];
+arcanaFiles.forEach((name) => {
+  const file = path.join(arcanaDir, `${name}.webp`);
+  assert(`Public-domain art present & valid: ${name}.webp`, fs.existsSync(file) && fs.statSync(file).size > 10000);
 });
 
-const expectedBackgrounds = [
-  'official-wallpapers/p3r-main-key-art.png',
-  'main-visuals/p3r-main-visual.png',
-  'promotional-art/persona3-reload-promo-group.jpg',
-  'title/title-screen-composition.jpg',
-];
-
-expectedBackgrounds.forEach((bg) => {
-  const bgPath = path.join(publicAssets, 'backgrounds', bg);
-  const exists = fs.existsSync(bgPath) && fs.statSync(bgPath).size > 10000;
-  assert(`Key background present & valid: ${bg}`, exists);
-});
+const officialArt = fs.readdirSync(publicAssets, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/.test(f));
+assert('The key art is the only official Persona picture that ships',
+  officialArt.length === 1 && officialArt[0].endsWith('p3r-main-key-art.png'), officialArt.join(', '));
 
 const expectedAudio = [
   'bgm/bgm-ambient-test.wav',
@@ -167,7 +146,8 @@ canonicalMenuRoutes.forEach((route) => {
 });
 assert('Menu config defines 8 canonical destinations (7 arc plates + SYSTEM HUD shortcut)', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 8);
 
-assert('Menu config gives QUEST its own character (shinjiro)', /id: 'quest',[^}]*characterId: 'shinjiro'/.test(menuFile));
+const menuCards = [...menuFile.matchAll(/card: '(\w+)'/g)].map((m) => m[1]);
+assert('Every menu section has its own tarot card', menuCards.length === 8 && new Set(menuCards).size === 8);
 
 // 3. Routing & Structural Component Integrity
 console.log('\n[3/5] Verifying Application Route Tree & Layout Contracts...');
@@ -233,29 +213,6 @@ assert('Structured data links the same profiles as the contact page',
 
 // 5. Pure helpers (Node strips the TypeScript types on import)
 console.log('\n[5/5] Verifying pure runtime helpers...');
-
-const { floodClearMatte } = await import('../src/lib/cutout.ts');
-// 5x5 white image with a dark ring enclosing one white pixel at the centre.
-const cw = 5;
-const px = new Uint8ClampedArray(cw * cw * 4).fill(255);
-for (let y = 1; y <= 3; y++) {
-  for (let x = 1; x <= 3; x++) {
-    if (x === 2 && y === 2) continue;
-    px.set([20, 20, 20, 255], (y * cw + x) * 4);
-  }
-}
-floodClearMatte(px, cw, cw);
-const holed = new Uint8ClampedArray(cw * cw * 4).fill(255);
-for (let i = 0; i < cw * cw; i++) if (i !== 12) holed.set([20, 20, 20, 255], i * 4);
-floodClearMatte(holed, cw, cw, [[0.5, 0.5]]);
-const sleeve = new Uint8ClampedArray(cw * cw * 4).fill(240);
-floodClearMatte(sleeve, cw, cw);
-const alphaAt = (x, y) => px[(y * cw + x) * 4 + 3];
-assert('Cutout clears the border-connected matte', alphaAt(0, 0) === 0 && alphaAt(4, 2) === 0);
-assert('Cutout keeps the dark subject opaque', alphaAt(1, 1) === 255);
-assert('Cutout keeps enclosed whites opaque', alphaAt(2, 2) === 255);
-assert('Cutout clears a marked paper gap', holed[12 * 4 + 3] === 0);
-assert('Cutout keeps shaded white cloth cropped by the image edge', sleeve[3] === 240);
 
 const { moonPhase, isDarkHour } = await import('../src/lib/moon.ts');
 assert('Moon phase: 2024-04-08 eclipse is a new moon', moonPhase(new Date(Date.UTC(2024, 3, 8, 18))).name === 'New Moon');

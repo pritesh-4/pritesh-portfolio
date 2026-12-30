@@ -1,7 +1,8 @@
 import { useState, useEffect, type CSSProperties, type FC } from 'react';
 import { motion } from 'framer-motion';
 import { Waterline } from '../shared/Waterline';
-import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
+import { ARCANA_CARDS } from '../../config/arcanaCards';
+import { PERSONA_BACKGROUNDS } from '../../config/personaAssets';
 import '../../styles/plate.css';
 import '../../styles/boot.css';
 
@@ -9,7 +10,7 @@ interface BootSequenceProps {
   onComplete: () => void;
 }
 
-const PRELOAD = [PERSONA_BACKGROUNDS.keyArt.path, PERSONA_CHARACTERS.makoto.path];
+const PRELOAD = [PERSONA_BACKGROUNDS.keyArt.path, ARCANA_CARDS.fool];
 const BOOT_MS = 2000;
 
 /** The water rises while the title screen's artwork loads. */

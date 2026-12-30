@@ -101,7 +101,7 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
     <PlateLayout title="Social link" currentRoute="/contact" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
       <PlateHero
         title="Social link"
-        characterId="yukari"
+        card="threeOfCups"
         lead="Have an interesting idea, a project, or an engineering opportunity? Write to me."
       >
         <p className="sl-email">{CONTACT_EMAIL}</p>
