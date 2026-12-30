@@ -1,6 +1,5 @@
 import { type FC } from 'react';
 import { useAudioContext } from '../../hooks/useAudioContext';
-import { useExploration } from '../../hooks/useExploration';
 import { ArchiveIcon } from '../shared/ArchiveIcons';
 import '../../styles/hud.css';
 
@@ -16,8 +15,6 @@ export const SystemGearButton: FC<SystemGearButtonProps> = ({
   variant = 'menu',
 }) => {
   const { playSfx } = useAudioContext();
-  const { visited, count } = useExploration();
-  const isNew = count > 0 && !active && !visited.includes('/system');
 
   const handleClick = () => {
     if (active) return;
@@ -33,14 +30,13 @@ export const SystemGearButton: FC<SystemGearButtonProps> = ({
       className={`p3r-system-gear-btn ${active ? 'active' : ''}`}
       onClick={handleClick}
       onMouseEnter={() => playSfx('hover')}
-      aria-label={`System settings and audio${isNew ? ' (not opened yet)' : ''}`}
+      aria-label="System settings and audio"
       aria-current={active ? 'page' : undefined}
       title="Settings and audio"
     >
       <span className="p3r-system-gear-icon" aria-hidden="true">
         <ArchiveIcon name="gear" size={20} />
       </span>
-      {isNew && <span className="p3r-new-dot" aria-hidden="true" />}
     </button>
   );
 };

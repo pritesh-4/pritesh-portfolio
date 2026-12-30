@@ -37,7 +37,7 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
   children,
 }) => {
   const { toggleBgm, playSfx } = useAudioContext();
-  const { visited, count } = useExploration();
+  const { visited } = useExploration();
   const activeRef = useRef<HTMLAnchorElement>(null);
 
   const unopenedNext = ALL_MENU_DESTINATIONS.find((d) => d.route === nextUnvisited(ROUTES, visited, currentRoute));
@@ -89,7 +89,6 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
         <nav className="pl-nav" aria-label="Sections">
           {MENU_ITEMS.map((item) => {
             const active = item.route === currentRoute;
-            const unopened = count > 0 && !active && !visited.includes(item.route);
             return (
               <RouteLink
                 key={item.id}
@@ -105,8 +104,6 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
                 onMouseEnter={() => playSfx('hover')}
               >
                 <span>{item.label}</span>
-                {unopened && <span className="sr-only"> (not opened yet)</span>}
-                {unopened && <i className="pl-nav-mark" aria-hidden="true" />}
               </RouteLink>
             );
           })}

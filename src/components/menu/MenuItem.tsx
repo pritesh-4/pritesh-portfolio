@@ -7,8 +7,6 @@ interface MenuItemProps {
   item: MenuItemConfig;
   index: number;
   isActive: boolean;
-  /** Not opened yet, once the visitor has started exploring. */
-  isNew: boolean;
   position: { x: number; y: number; angle: number };
   onSelect: () => void;
   onConfirm: () => void;
@@ -19,7 +17,6 @@ export const MenuItem: FC<MenuItemProps> = ({
   item,
   index,
   isActive,
-  isNew,
   position,
   onSelect,
   onConfirm,
@@ -42,12 +39,11 @@ export const MenuItem: FC<MenuItemProps> = ({
     }}
     onFocus={onSelect}
     role="menuitem"
-    aria-label={`${item.label} - ${item.sublabel}${isNew ? ' (not opened yet)' : ''}`}
+    aria-label={`${item.label} - ${item.sublabel}`}
     aria-current={isActive ? 'true' : undefined}
   >
     <span className="p3r-menu-plate">
       <span className="p3r-item-label">{item.label}</span>
-      {isNew && <span className="p3r-item-new" aria-hidden="true">NEW</span>}
     </span>
   </RouteLink>
 );

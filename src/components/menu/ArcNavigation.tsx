@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useMemo, type FC } from 'react';
 import { type MenuItemConfig } from '../../data/menuConfig';
-import { useExploration } from '../../hooks/useExploration';
 import { MenuItem } from './MenuItem';
 import '../../styles/menu.css';
 
@@ -38,7 +37,6 @@ export const ArcNavigation: FC<ArcNavigationProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [dimensions, setDimensions] = useState({ width: 420, height: 700 });
-  const { visited, count } = useExploration();
 
   useEffect(() => {
     const el = containerRef.current;
@@ -60,8 +58,6 @@ export const ArcNavigation: FC<ArcNavigationProps> = ({
     [items]
   );
 
-  const marker = points[activeIndex] ?? points[0];
-
   return (
     <nav className="p3r-arc-nav-stage" ref={containerRef} aria-label="Portfolio sections">
       <svg
@@ -72,13 +68,6 @@ export const ArcNavigation: FC<ArcNavigationProps> = ({
       >
         <path className="p3r-arc-track" d="M 110 40 Q 330 350 110 660" />
       </svg>
-      <span
-        className="p3r-arc-marker"
-        aria-hidden="true"
-        style={{
-          transform: `translate(${(marker.vx * dimensions.width) / 420}px, ${(marker.vy * dimensions.height) / 700}px)`,
-        }}
-      />
 
       <div className="p3r-arc-items-layer" role="menubar" aria-orientation="vertical">
         {items.map((item, index) => (
@@ -87,7 +76,6 @@ export const ArcNavigation: FC<ArcNavigationProps> = ({
             item={item}
             index={index}
             isActive={index === activeIndex}
-            isNew={count > 0 && !visited.includes(item.route)}
             position={{
               x: (points[index].vx * dimensions.width) / 420 + LABEL_GAP,
               y: (points[index].vy * dimensions.height) / 700,

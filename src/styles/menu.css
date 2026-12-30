@@ -68,16 +68,6 @@
   stroke-width: 2px;
 }
 
-.p3r-arc-marker {
-  position: absolute;
-  left: -7px;
-  top: -7px;
-  width: 14px;
-  height: 14px;
-  background: var(--mark);
-  transition: transform 300ms var(--ease-out-expo);
-}
-
 .p3r-arc-items-layer {
   position: absolute;
   inset: 0;
@@ -109,7 +99,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
   padding: 6px 20px 8px;
   transform: skewX(-12deg);
   transform-origin: left center;
@@ -152,16 +141,6 @@
 
 .p3r-menu-item-btn.active .p3r-item-label {
   color: var(--ink);
-}
-
-.p3r-item-new {
-  position: relative;
-  padding: 3px 7px 1px;
-  background: var(--mark);
-  color: var(--plate);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
 }
 
 .p3r-menu-item-btn:focus-visible {
@@ -248,14 +227,6 @@
 
   .p3r-menu-plate::before {
     box-shadow: -5px 5px 0 var(--mark);
-  }
-
-  /* Tucked onto the label's corner so it stays on the plane */
-  .p3r-item-new {
-    position: absolute;
-    top: -11px;
-    right: -20px;
-    font-size: 14px;
   }
 
   /* Touch opens a section in one tap, so there is no highlight to describe */

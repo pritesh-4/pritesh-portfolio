@@ -66,16 +66,6 @@
   display: none;
 }
 
-/* SYSTEM has not been opened yet */
-.p3r-new-dot {
-  position: absolute;
-  top: 8px;
-  right: 7px;
-  width: 7px;
-  height: 7px;
-  background: var(--mark);
-}
-
 /* ============================================================
    Calendar HUD: real date, moon phase, Dark Hour, compendium
    ============================================================ */

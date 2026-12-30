@@ -110,24 +110,10 @@
   box-shadow: -5px 5px 0 var(--mark);
 }
 
-.pl-nav-mark {
-  position: absolute;
-  top: 9px;
-  right: 6px;
-  width: 6px;
-  height: 6px;
-  background: var(--ink);
-  transform: skewX(calc(var(--slant) * -1));
-}
-
 .pl-tools {
   display: flex;
   gap: 4px;
   justify-self: end;
-}
-
-.pl-tools .p3r-new-dot {
-  display: none;
 }
 
 /* ---------------------------------------------------------------- stage */
