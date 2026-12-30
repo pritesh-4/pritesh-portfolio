@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Persona 3 Reload interactive developer portfolio built with React 19, TypeScript, Vite 8, and Framer Motion",
-  "homepage": "https://pritesh-4.github.io/persona-3-reload-portfolio",
+  "homepage": "https://pritesh.pages.dev",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,8 +11,7 @@
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
-    "preview": "vite preview",
-    "deploy": "tsc -b && vite build --base=/ && cf deploy dist"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -29,7 +28,6 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "cf": "^1.4.0",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",

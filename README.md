@@ -14,7 +14,7 @@ An interactive, game-inspired developer portfolio built with **React 19**, **Typ
 
 ## Live Demo & Deployment Links
 
-- **Production URL**: [https://pritesh-4.github.io/persona-3-reload-portfolio/](https://pritesh-4.github.io/persona-3-reload-portfolio/)
+- **Production URL**: [https://pritesh.pages.dev/](https://pritesh.pages.dev/)
 - **Release & Quality Documentation**:
   - ◈ [**Persona 3 System Expansion Report (4 New Experiences)**](./SYSTEM_EXPANSION_REPORT.md)
   - ◈ [**"Colour Your Night" Soundtrack Implementation Report**](./AUDIO_IMPLEMENTATION_REPORT.md)
@@ -140,15 +140,12 @@ npm run preview -- --port 4173
 
 ### Production Deployment
 
-The repository includes `.github/workflows/deploy.yml` which deploys automatically to **GitHub Pages** on every push to `main`.
+**Cloudflare Pages** hosts the production site at [pritesh.pages.dev](https://pritesh.pages.dev) and rebuilds it on every push to `main`. Other branches get their own preview URL. Its project settings are:
 
-**Cloudflare Workers** (static assets, configured in `cloudflare.config.ts`):
+- Build command: `npm run build -- --base=/ && rm dist/404.html`
+- Output directory: `dist`
 
-```bash
-npx cf auth login               # once
-npm run deploy -- --dry-run     # build and check without uploading
-npm run deploy                  # build and publish
-```
+`.github/workflows/deploy.yml` also publishes a mirror to **GitHub Pages** on every push to `main`.
 
 For manual deployment instructions on **Vercel**, **Netlify**, or **Custom Domains**, see [`PRODUCTION_DEPLOYMENT_GUIDE.md`](./PRODUCTION_DEPLOYMENT_GUIDE.md).
 

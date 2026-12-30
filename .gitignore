@@ -47,8 +47,3 @@ graphify-out/
 
 # Ad-hoc local scripts
 scratch/
-
-# Cloudflare CLI output and local state
-.cloudflare/
-.wrangler
-.dev.vars*

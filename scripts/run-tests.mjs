@@ -197,12 +197,10 @@ const vercelJson = fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8');
 assert('vercel.json includes SPA fallback rewrite', vercelJson.includes('/index.html'));
 assert('vercel.json specifies immutable asset cache-control', vercelJson.includes('immutable'));
 
-const cloudflareConfig = fs.readFileSync(path.join(rootDir, 'cloudflare.config.ts'), 'utf8');
-assert('cloudflare.config.ts serves index.html for SPA deep links', cloudflareConfig.includes("notFoundHandling: 'single-page-application'"));
 const cfHeaders = fs.readFileSync(path.join(rootDir, 'public', '_headers'), 'utf8');
 assert('Cloudflare _headers caches only hashed bundles as immutable', /\/assets\/:file\s+Cache-Control: [^\n]*immutable/.test(cfHeaders) && (cfHeaders.match(/immutable/g) || []).length === 1);
-const assetsIgnore = fs.readFileSync(path.join(rootDir, 'public', '.assetsignore'), 'utf8');
-assert('Cloudflare deploy never uploads the copyrighted local soundtrack', /^colour-your-night\.mp3\r?$/m.test(assetsIgnore));
+const gitignore = fs.readFileSync(path.join(rootDir, '.gitignore'), 'utf8');
+assert('Copyrighted local soundtrack stays out of git, so no host builds with it', /^public\/assets\/persona3\/audio\/bgm\/colour-your-night\.mp3\r?$/m.test(gitignore));
 assert('No _redirects catch-all beside the Cloudflare SPA fallback', !fs.existsSync(path.join(rootDir, 'public', '_redirects')));
 
 const workflowYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'deploy.yml'), 'utf8');
@@ -212,14 +210,14 @@ assert('GitHub Actions workflow includes type-check step', workflowYml.includes(
 
 const sitemapXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8');
 const robotsTxt = fs.readFileSync(path.join(rootDir, 'public', 'robots.txt'), 'utf8');
-assert('sitemap.xml uses canonical persona-3-reload-portfolio path and excludes redirects',
-  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/experience') &&
-  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/tools') &&
+assert('sitemap.xml uses the canonical pritesh.pages.dev URL and excludes redirects',
+  sitemapXml.includes('https://pritesh.pages.dev/experience') &&
+  sitemapXml.includes('https://pritesh.pages.dev/tools') &&
   !sitemapXml.includes('Person-3-Reload-Portfolio') &&
   !sitemapXml.includes('/skills') &&
   !sitemapXml.includes('/recruiter'));
-assert('robots.txt uses canonical persona-3-reload-portfolio sitemap URL',
-  robotsTxt.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/sitemap.xml'));
+assert('robots.txt uses the canonical pritesh.pages.dev sitemap URL',
+  robotsTxt.includes('https://pritesh.pages.dev/sitemap.xml'));
 
 // 5. Pure helpers (Node strips the TypeScript types on import)
 console.log('\n[5/5] Verifying pure runtime helpers...');

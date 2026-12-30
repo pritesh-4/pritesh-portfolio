@@ -22,7 +22,7 @@ CI (`.github/workflows/deploy.yml`) runs in this exact order: `lint → type-che
 - Rename/remove assets under `public/assets/persona3/` (it checks exact filenames and minimum file sizes, including the 10 character WebPs, key backgrounds, all 6 WAVs, and `bgm/colour-your-night.mp3`).
 - Change repo URLs in `src/data/projectsData.ts`, or change the 7 `quest-*` ids there (ids are intentionally non-contiguous: quest-01…05, quest-09, quest-10). RogueLens (quest-10) is a team project in a teammate's repository; keep that credit.
 - Change route paths in `src/data/menuConfig.ts` or `src/App.tsx`.
-- Change SEO meta in `index.html`, the SPA rewrite/`immutable` cache rule in `vercel.json`, the Cloudflare files (`cloudflare.config.ts`, `public/_headers`, `public/.assetsignore`), or the `node-version: 22` / lint / type-check steps in `deploy.yml`.
+- Change SEO meta in `index.html`, the SPA rewrite/`immutable` cache rule in `vercel.json`, the Cloudflare cache rules in `public/_headers`, the canonical `https://pritesh.pages.dev` URLs, or the `node-version: 22` / lint / type-check steps in `deploy.yml`.
 
 If a test fails after an intentional change, update `scripts/run-tests.mjs` together with the source — they are meant to move in lockstep.
 
@@ -51,8 +51,8 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 ## Deployment
 
 - GitHub Pages auto-deploys on push to `main` via Actions. Build base path is relative (`VITE_BASE_PATH=./` in CI, default `'./'` in `vite.config.ts`) so it works on subpaths and root domains.
-- Cloudflare Workers (assets only, no Worker script): `npm run deploy` builds with base `/` and uploads `dist/` using `cloudflare.config.ts`. Caching is in `public/_headers`; `public/.assetsignore` keeps the copyrighted local track and `404.html` out of the upload. Preview with `npm run deploy -- --dry-run`. Do not add `@cloudflare/vite-plugin`: it moves build output away from `dist/`, which GitHub Pages and Vercel need.
-- SPA fallbacks: `cloudflare.config.ts` (`notFoundHandling`), `vercel.json`, `public/404.html` (GH Pages trick). They cover every path, so new routes need no change. Do not add a `/* /index.html 200` `_redirects` file.
+- Production is Cloudflare Pages, project `pritesh` at `https://pritesh.pages.dev`. It builds from GitHub on every push: `main` is production, other branches get preview URLs. The build command lives in the Pages project settings: `npm run build -- --base=/ && rm dist/404.html` (output `dist`, `NODE_VERSION=22`). Keep the `rm`: a root `404.html` turns off the Pages SPA fallback. Caching is in `public/_headers`.
+- SPA fallbacks: Cloudflare Pages (automatic without a root `404.html`), `vercel.json`, `public/404.html` (GH Pages trick). They cover every path, so new routes need no change. Do not add a `/* /index.html 200` `_redirects` file.
 - GitHub telemetry in `StatsPage.tsx` uses unauthenticated public GitHub REST API requests paired with a 30-minute `localStorage` cache and static benchmark fallback — never put tokens into `VITE_*` client env variables.
 
 ## Content integrity (non-negotiable)
