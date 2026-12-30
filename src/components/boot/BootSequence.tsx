@@ -46,8 +46,8 @@ export const BootSequence: FC<BootSequenceProps> = ({ onComplete }) => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <h1 className="boot-title">Persona 3 Reload</h1>
-        <p>The portfolio of Pritesh Kumar Jena</p>
+        <p className="boot-title">Persona 3 Reload</p>
+        <h1 className="boot-owner">The portfolio of Pritesh Kumar Jena</h1>
       </motion.div>
 
       <div

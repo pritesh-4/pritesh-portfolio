@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Primary Metadata -->
-    <title>Pritesh Jena — Persona 3 Reload Developer Portfolio</title>
-    <meta name="title" content="Pritesh Jena — Persona 3 Reload Developer Portfolio" />
+    <title>Pritesh Jena — Full-Stack Developer &amp; AI Builder | Portfolio</title>
     <meta
       name="description"
-      content="Interactive developer portfolio of Pritesh Jena, inspired by Persona 3 Reload (ATLUS / SEGA). Explore technical skills, project missions, GitHub telemetry, and experience through an authentic game UI."
+      content="Portfolio of Pritesh Jena, a full-stack developer and AI builder studying at NIT Rourkela. See his projects, skills, experience and résumé in an interactive Persona 3 Reload style site."
     />
     <meta name="keywords" content="Pritesh Jena, Portfolio, Persona 3 Reload, P3R, React, TypeScript, Full Stack Developer, AI ML Engineer, Game UI, Creative Developer" />
     <meta name="author" content="Pritesh Jena" />
@@ -34,10 +33,10 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pritesh.pages.dev/" />
-    <meta property="og:title" content="Pritesh Jena — Persona 3 Reload Developer Portfolio" />
+    <meta property="og:title" content="Pritesh Jena — Full-Stack Developer &amp; AI Builder | Portfolio" />
     <meta
       property="og:description"
-      content="Interactive developer portfolio inspired by the visual design and soundscape of Persona 3 Reload. Features technical competencies, Tartarus mission archive, and live GitHub telemetry."
+      content="Portfolio of Pritesh Jena, a full-stack developer and AI builder studying at NIT Rourkela. See his projects, skills, experience and résumé in an interactive Persona 3 Reload style site."
     />
     <meta property="og:image" content="https://pritesh.pages.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -49,10 +48,10 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://pritesh.pages.dev/" />
-    <meta name="twitter:title" content="Pritesh Jena — Persona 3 Reload Developer Portfolio" />
+    <meta name="twitter:title" content="Pritesh Jena — Full-Stack Developer &amp; AI Builder | Portfolio" />
     <meta
       name="twitter:description"
-      content="Interactive developer portfolio inspired by Persona 3 Reload. Explore technical skills, project missions, and telemetry in an authentic game UI."
+      content="Portfolio of Pritesh Jena, a full-stack developer and AI builder studying at NIT Rourkela. See his projects, skills, experience and résumé in an interactive Persona 3 Reload style site."
     />
     <meta name="twitter:image" content="https://pritesh.pages.dev/og-image.png" />
 
@@ -79,6 +78,10 @@
               l.pathname.slice(0, -1) + decoded + l.hash
           );
         }
+        // The GitHub Pages copy sends visitors and search engines to the main site
+        if (l.hostname === 'pritesh-4.github.io') {
+          l.replace('https://pritesh.pages.dev' + (l.pathname.replace(/^\/[^/]+/, '') || '/') + l.search + l.hash);
+        }
       }(window.location))
     </script>
 
@@ -86,22 +89,40 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Pritesh Jena",
-        "jobTitle": "Full Stack Developer & AI/ML Engineer",
-        "url": "https://pritesh.pages.dev/",
-        "sameAs": [
-          "https://github.com/pritesh-4",
-          "https://linkedin.com/in/pritesh-jena"
-        ],
-        "knowsAbout": [
-          "React",
-          "TypeScript",
-          "Python",
-          "Machine Learning",
-          "Deep Learning",
-          "Game UI Development",
-          "Framer Motion"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://pritesh.pages.dev/#website",
+            "url": "https://pritesh.pages.dev/",
+            "name": "Pritesh Jena",
+            "alternateName": "Pritesh Jena Portfolio",
+            "publisher": { "@id": "https://pritesh.pages.dev/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://pritesh.pages.dev/#profile",
+            "url": "https://pritesh.pages.dev/",
+            "isPartOf": { "@id": "https://pritesh.pages.dev/#website" },
+            "mainEntity": { "@id": "https://pritesh.pages.dev/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://pritesh.pages.dev/#person",
+            "name": "Pritesh Jena",
+            "alternateName": ["Pritesh Kumar Jena", "pritesh-4"],
+            "description": "Mining Engineering student, full-stack developer and AI builder.",
+            "url": "https://pritesh.pages.dev/",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "National Institute of Technology, Rourkela"
+            },
+            "sameAs": [
+              "https://github.com/pritesh-4",
+              "https://www.linkedin.com/in/pritesh-jena-8980a6373/",
+              "https://x.com/PriteshJena02"
+            ],
+            "knowsAbout": ["Full-stack development", "Artificial intelligence", "Machine learning", "React", "TypeScript", "Python"]
+          }
         ]
       }
     </script>

@@ -85,6 +85,9 @@
 }
 
 .p3r-menu-item-btn {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
   position: absolute;
   left: 0;
   top: 0;

@@ -1,4 +1,4 @@
-import { ALL_MENU_DESTINATIONS } from '../data/menuConfig';
+import { ALL_MENU_DESTINATIONS } from '../data/menuConfig.ts';
 
 /**
  * Per-route document metadata.
@@ -17,11 +17,11 @@ export interface PageMeta {
 const SITE_NAME = 'Pritesh Jena';
 
 const DEFAULT_DESCRIPTION =
-  'Interactive developer portfolio of Pritesh Jena, inspired by Persona 3 Reload (ATLUS / SEGA). Explore technical skills, project missions, GitHub telemetry, and experience through an authentic game UI.';
+  'Portfolio of Pritesh Jena, a full-stack developer and AI builder studying at NIT Rourkela. See his projects, skills, experience and résumé in an interactive Persona 3 Reload style site.';
 
 const STATIC_META: Record<string, PageMeta> = {
   '/': {
-    title: `${SITE_NAME} — Persona 3 Reload Developer Portfolio`,
+    title: `${SITE_NAME} — Full-Stack Developer & AI Builder | Portfolio`,
     description: DEFAULT_DESCRIPTION,
   },
   '/menu': {
@@ -31,13 +31,25 @@ const STATIC_META: Record<string, PageMeta> = {
   },
 };
 
+// The game labels (ITEM, EQUIP, QUEST) mean nothing in a search result.
+const SEARCH_TITLES: Record<string, string> = {
+  '/about': `About ${SITE_NAME} — Full-Stack Developer at NIT Rourkela`,
+  '/tools': `Skills and Tools — ${SITE_NAME}`,
+  '/resume': `Résumé and Education — ${SITE_NAME}`,
+  '/experience': `Experience — ${SITE_NAME}`,
+  '/projects': `Projects — ${SITE_NAME}`,
+  '/stats': `GitHub Stats — ${SITE_NAME}`,
+  '/contact': `Contact ${SITE_NAME}`,
+  '/system': `Settings — ${SITE_NAME}`,
+};
+
 // The seven arc destinations plus the SYSTEM shortcut, keyed by route.
 const MENU_META: Record<string, PageMeta> = Object.fromEntries(
   ALL_MENU_DESTINATIONS.map((item) => [
     item.route,
     {
-      title: `${item.label} — ${SITE_NAME}`,
-      description: item.description,
+      title: SEARCH_TITLES[item.route] ?? `${item.label} — ${SITE_NAME}`,
+      description: `${SITE_NAME}’s portfolio. ${item.description}`,
     },
   ])
 );

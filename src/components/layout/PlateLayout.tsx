@@ -3,6 +3,7 @@ import { ALL_MENU_DESTINATIONS, MENU_ITEMS } from '../../data/menuConfig';
 import { MusicControl } from '../hud/MusicControl';
 import { SystemGearButton } from '../hud/SystemGearButton';
 import { CalendarHud } from '../hud/CalendarHud';
+import { RouteLink } from '../shared/RouteLink';
 import { ArchiveIcon } from '../shared/ArchiveIcons';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import { useExploration } from '../../hooks/useExploration';
@@ -37,7 +38,7 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
 }) => {
   const { toggleBgm, playSfx } = useAudioContext();
   const { visited, count } = useExploration();
-  const activeRef = useRef<HTMLButtonElement>(null);
+  const activeRef = useRef<HTMLAnchorElement>(null);
 
   const unopenedNext = ALL_MENU_DESTINATIONS.find((d) => d.route === nextUnvisited(ROUTES, visited, currentRoute));
   const named = nextOverride ?? (unopenedNext && { name: sentenceCase(unopenedNext.label), route: unopenedNext.route });
@@ -90,13 +91,13 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
             const active = item.route === currentRoute;
             const unopened = count > 0 && !active && !visited.includes(item.route);
             return (
-              <button
+              <RouteLink
                 key={item.id}
+                to={item.route}
                 ref={active ? activeRef : undefined}
-                type="button"
                 className="pl-nav-item"
                 aria-current={active ? 'page' : undefined}
-                onClick={() => {
+                onFollow={() => {
                   if (active) return;
                   playSfx('select');
                   onNavigate(item.route);
@@ -106,7 +107,7 @@ export const PlateLayout: FC<PlateLayoutProps> = ({
                 <span>{item.label}</span>
                 {unopened && <span className="sr-only"> (not opened yet)</span>}
                 {unopened && <i className="pl-nav-mark" aria-hidden="true" />}
-              </button>
+              </RouteLink>
             );
           })}
         </nav>

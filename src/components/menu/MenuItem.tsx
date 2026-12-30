@@ -1,5 +1,6 @@
 import { type CSSProperties, type FC } from 'react';
 import { type MenuItemConfig } from '../../data/menuConfig';
+import { RouteLink } from '../shared/RouteLink';
 import '../../styles/menu.css';
 
 interface MenuItemProps {
@@ -24,14 +25,14 @@ export const MenuItem: FC<MenuItemProps> = ({
   onConfirm,
   onHover,
 }) => (
-  <button
-    type="button"
+  <RouteLink
+    to={item.route}
     className={`p3r-menu-item-btn ${isActive ? 'active' : ''}`}
     style={{
       transform: `translate3d(${position.x}px, ${position.y}px, 0) translateY(-50%) rotate(${position.angle}deg)`,
       '--p3r-plate-i': index,
     } as CSSProperties}
-    onClick={() => {
+    onFollow={() => {
       onSelect();
       onConfirm();
     }}
@@ -48,5 +49,5 @@ export const MenuItem: FC<MenuItemProps> = ({
       <span className="p3r-item-label">{item.label}</span>
       {isNew && <span className="p3r-item-new" aria-hidden="true">NEW</span>}
     </span>
-  </button>
+  </RouteLink>
 );

@@ -74,6 +74,9 @@
 }
 
 .pl-nav-item {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   position: relative;
   isolation: isolate;
   flex: none;

@@ -30,6 +30,11 @@
   color: var(--ink);
 }
 
+.boot-screen .boot-owner {
+  margin: 0;
+  font: inherit;
+}
+
 .boot-water {
   position: absolute;
   inset: auto 0 0;

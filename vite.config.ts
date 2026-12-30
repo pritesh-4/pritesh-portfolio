@@ -1,9 +1,28 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { PRERENDERED_ROUTES, routeHtml } from './src/lib/routeHtml.ts';
+
+/** Writes about.html, projects.html and so on, so each URL has its own metadata before any script runs. */
+const routePages = (): Plugin => ({
+  name: 'route-pages',
+  apply: 'build',
+  generateBundle: {
+    order: 'post',
+    handler(_options, bundle) {
+      const index = bundle['index.html'];
+      if (index?.type !== 'asset') throw new Error('route-pages: index.html is missing from the bundle');
+      const html = String(index.source);
+      for (const route of PRERENDERED_ROUTES) {
+        if (route === '/') index.source = routeHtml(html, route);
+        else this.emitFile({ type: 'asset', fileName: `${route.slice(1)}.html`, source: routeHtml(html, route) });
+      }
+    },
+  },
+});
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), routePages()],
   // Relative base path ensures deployment compatibility across GitHub Pages, Cloudflare Pages, and custom domains
   base: process.env.VITE_BASE_PATH || './',
   build: {

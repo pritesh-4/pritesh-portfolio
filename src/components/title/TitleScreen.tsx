@@ -1,6 +1,7 @@
 import { useEffect, useCallback, useRef, type FC, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MusicControl } from '../hud/MusicControl';
+import { RouteLink } from '../shared/RouteLink';
 import { SeaOfSouls } from '../shared/SeaOfSouls';
 import { PERSONA_BACKGROUNDS } from '../../config/personaAssets';
 import { useExploration } from '../../hooks/useExploration';
@@ -104,7 +105,8 @@ export const TitleScreen: FC<TitleScreenProps> = ({
           {/* Main title typography & prompt */}
           <div className="title-content">
             <div className="title-main-text">
-              <h1 className="title-name" aria-label="Pritesh Kumar Jena">
+              <h1 className="title-name">
+                <span className="sr-only">Pritesh Kumar Jena</span>
                 {NAME_LINES.map((line, li) => (
                   <span className="title-name-line" key={line} aria-hidden="true">
                     {Array.from(line).map((ch, ci) => (
@@ -142,10 +144,10 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.25, duration: 0.45 }}
             >
-              <button
-                type="button"
+              <RouteLink
+                to="/menu"
                 className="title-prompt-box"
-                onClick={handleEnter}
+                onFollow={handleEnter}
               >
                 <span className="title-prompt-text">
                   {count > 0 ? 'CONTINUE' : finePointer ? 'PRESS ENTER' : 'TAP TO START'}
@@ -155,7 +157,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
                     </span>
                   )}
                 </span>
-              </button>
+              </RouteLink>
             </motion.div>
           </div>
         </motion.div>

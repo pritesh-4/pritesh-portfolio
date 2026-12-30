@@ -147,6 +147,9 @@
 
 /* The one action on this screen: the game's white plate */
 .title-prompt-box {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 64px;
   padding: 0 34px;
   background: var(--plate);

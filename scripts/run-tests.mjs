@@ -188,7 +188,7 @@ assert('ScreenTransition diagonal slash mounted', appFile.includes('<ScreenTrans
 // 4. Deployment & Build Configuration Integrity
 console.log('\n[4/5] Verifying Deployment & Meta Security Configuration...');
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-assert('Index HTML contains Pritesh Jena title meta', indexHtml.includes('Pritesh Jena — Persona 3 Reload Developer Portfolio'));
+assert('Index HTML title leads with the name', indexHtml.includes('<title>Pritesh Jena — '));
 assert('Index HTML contains Schema.org Person JSON-LD', indexHtml.includes('@type": "Person"'));
 assert('Index HTML contains Open Graph preview tags', indexHtml.includes('og:title') && indexHtml.includes('og:image'));
 assert('Index HTML contains canonical URL tag', indexHtml.includes('rel="canonical"'));
@@ -215,6 +215,21 @@ assert('sitemap.xml uses the canonical pritesh.pages.dev URL and excludes redire
   !sitemapXml.includes('/recruiter'));
 assert('robots.txt uses the canonical pritesh.pages.dev sitemap URL',
   robotsTxt.includes('https://pritesh.pages.dev/sitemap.xml'));
+
+const { PRERENDERED_ROUTES, routeHtml } = await import('../src/lib/routeHtml.ts');
+const { PRIMARY_CONTACT } = await import('../src/data/socialLinksData.ts');
+const routePages = PRERENDERED_ROUTES.map((route) => [route, routeHtml(indexHtml, route)]);
+assert('Every route page names itself as canonical and is in the sitemap',
+  routePages.every(([route, html]) =>
+    html.includes(`rel="canonical" href="https://pritesh.pages.dev${route}"`) &&
+    sitemapXml.includes(`<loc>https://pritesh.pages.dev${route}</loc>`)));
+assert('Every route page has its own title with the name in it',
+  new Set(routePages.map(([, html]) => html.match(/<title>([^<]*)/)[1])).size === routePages.length &&
+  routePages.every(([, html]) => /<title>[^<]*Pritesh Jena/.test(html)));
+const jsonLd = JSON.parse(indexHtml.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const person = jsonLd['@graph'].find((node) => node['@type'] === 'Person');
+assert('Structured data links the same profiles as the contact page',
+  [PRIMARY_CONTACT.githubUrl, PRIMARY_CONTACT.linkedinUrl, PRIMARY_CONTACT.xUrl].every((url) => person.sameAs.includes(url)));
 
 // 5. Pure helpers (Node strips the TypeScript types on import)
 console.log('\n[5/5] Verifying pure runtime helpers...');

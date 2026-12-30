@@ -50,9 +50,10 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 
 ## Deployment
 
-- GitHub Pages auto-deploys on push to `main` via Actions. Build base path is relative (`VITE_BASE_PATH=./` in CI, default `'./'` in `vite.config.ts`) so it works on subpaths and root domains.
+- GitHub Pages auto-deploys on push to `main` via Actions, but `index.html` redirects that copy to `https://pritesh.pages.dev` so search engines keep one site. Build base path is relative (`VITE_BASE_PATH=./` in CI, default `'./'` in `vite.config.ts`) so it works on subpaths and root domains.
 - Production is Cloudflare Pages, project `pritesh` at `https://pritesh.pages.dev`. It builds from GitHub on every push: `main` is production, other branches get preview URLs. The build command lives in the Pages project settings: `npm run build -- --base=/ && rm dist/404.html` (output `dist`, `NODE_VERSION=22`). Keep the `rm`: a root `404.html` turns off the Pages SPA fallback. Caching is in `public/_headers`.
-- SPA fallbacks: Cloudflare Pages (automatic without a root `404.html`) and `public/404.html` (GH Pages trick). They cover every path, so new routes need no change. Do not add a `/* /index.html 200` `_redirects` file.
+- The build writes one HTML file per route (`about.html`, …) with its own title, canonical URL and no-JavaScript text: `src/lib/routeHtml.ts`, called from `vite.config.ts`. Titles come from `src/lib/pageMeta.ts`. A new route also needs a `public/sitemap.xml` entry.
+- SPA fallbacks: Cloudflare Pages (automatic without a root `404.html`) and `public/404.html` (GH Pages trick). They cover every other path. Do not add a `/* /index.html 200` `_redirects` file.
 - GitHub telemetry in `StatsPage.tsx` uses unauthenticated public GitHub REST API requests paired with a 30-minute `localStorage` cache and static benchmark fallback — never put tokens into `VITE_*` client env variables.
 
 ## Content integrity (non-negotiable)
