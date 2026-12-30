@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Relative base path ensures deployment compatibility across GitHub Pages, Vercel, Netlify, and custom domains
+  // Relative base path ensures deployment compatibility across GitHub Pages, Cloudflare Pages, and custom domains
   base: process.env.VITE_BASE_PATH || './',
   build: {
     outDir: 'dist',

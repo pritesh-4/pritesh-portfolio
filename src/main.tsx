@@ -7,7 +7,7 @@ import './index.css';
 import App from './App';
 
 // Dynamically determine basename to support GitHub Pages subpath (/persona-3-reload-portfolio),
-// casing variations, and root domain deployments (localhost, Vercel, Netlify).
+// casing variations, and root domain deployments (localhost, Cloudflare Pages).
 const getBasename = (): string => {
   if (typeof window !== 'undefined') {
     const match = window.location.pathname.match(/^(\/[^/]*(?:persona|person)-3-reload-portfolio[^/]*)/i);

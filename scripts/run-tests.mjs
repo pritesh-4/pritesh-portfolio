@@ -193,9 +193,6 @@ assert('Index HTML contains Schema.org Person JSON-LD', indexHtml.includes('@typ
 assert('Index HTML contains Open Graph preview tags', indexHtml.includes('og:title') && indexHtml.includes('og:image'));
 assert('Index HTML contains canonical URL tag', indexHtml.includes('rel="canonical"'));
 
-const vercelJson = fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8');
-assert('vercel.json includes SPA fallback rewrite', vercelJson.includes('/index.html'));
-assert('vercel.json specifies immutable asset cache-control', vercelJson.includes('immutable'));
 
 const cfHeaders = fs.readFileSync(path.join(rootDir, 'public', '_headers'), 'utf8');
 assert('Cloudflare _headers caches only hashed bundles as immutable', /\/assets\/:file\s+Cache-Control: [^\n]*immutable/.test(cfHeaders) && (cfHeaders.match(/immutable/g) || []).length === 1);

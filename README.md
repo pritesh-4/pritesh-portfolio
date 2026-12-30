@@ -147,8 +147,6 @@ npm run preview -- --port 4173
 
 `.github/workflows/deploy.yml` also publishes a mirror to **GitHub Pages** on every push to `main`.
 
-For manual deployment instructions on **Vercel**, **Netlify**, or **Custom Domains**, see [`PRODUCTION_DEPLOYMENT_GUIDE.md`](./PRODUCTION_DEPLOYMENT_GUIDE.md).
-
 ---
 
 ## Project Architecture
