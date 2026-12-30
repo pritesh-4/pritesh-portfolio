@@ -35,7 +35,6 @@ The [`Design/`](../Design/) folder contains the initial planning kit and handoff
 - **`Design/ASSET_AND_RIGHTS_REGISTER.md`**: Initial copyright and asset clearance notes.
 - **`Design/BUILD_BLOCKERS.md`**: Historical audit of missing media in the upstream template and required fixes.
 - **`Design/FONT_AND_AUDIO.md`**: Typography notes and procedural audio synthesis specifications.
-- **`Design/reference/curved-menu-reference.png`**: Original UI screenshot establishing the curved menu layout requirement.
 
 ---
 

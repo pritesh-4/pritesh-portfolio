@@ -17,7 +17,6 @@ This folder is a source-linked asset kit and repo-specific implementation handof
 - `download-assets.mjs` — Node downloader that fetches character art and one wide wallpaper/key-art reference into local review folders; it does not grant usage rights.
 - `DESIGN_PLAN.md` — shorter design direction overview.
 - `FONT_AND_AUDIO.md` — quick typography and audio reference notes.
-- `references/curved-menu-reference.png` — the exact curved-menu composition screenshot supplied by the owner.
 
 ## Fetch the source images for local review
 

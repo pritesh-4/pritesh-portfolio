@@ -30,4 +30,4 @@ There is no unit-test framework and no way to run a single test. `npm test` runs
 
 ## Not part of the app
 
-`Design/`, `scratch/`, `screenshots/`, `dist/`, `.agents/` and `Persona3_Reload_Acquired_Assets.zip` are reference material, output or tooling. Don't edit them as part of feature work.
+`Design/`, `scratch/`, `screenshots/`, `dist/` and `.agents/` are reference material, output or tooling. Don't edit them as part of feature work.
