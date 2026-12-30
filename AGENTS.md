@@ -37,7 +37,7 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 
 ## Audio
 
-- Primary BGM: optional locally hosted `colour-your-night.mp3` (gitignored; never committed). `AudioProvider` detects a missing file at runtime, switches cleanly to `bgm-ambient-test.wav`, and updates displayed track metadata to reflect the original procedural ambient loop — keep this fallback path intact.
+- Primary BGM: `grand-dark-waltz.mp3` (Kevin MacLeod, CC BY 4.0; keep the credit in `src/data/systemConfig.ts`). `AudioProvider` detects a load failure at runtime, switches cleanly to `bgm-ambient-test.wav`, and updates displayed track metadata — keep this fallback path intact. No commercial game music.
 - 5 UI SFX WAVs (`hover`, `select`, `confirm`, `back`, `transition`) played through the singleton audio pool in `src/context/AudioProvider.tsx` with throttles: hover ≥ 70ms, select ≥ 45ms between plays.
 - Audio must only start after an intentional user gesture (Enter on the Title Screen) — never attempt audible autoplay on load.
 
@@ -62,5 +62,5 @@ This portfolio represents a real person: an undergraduate at NIT Rourkela. Never
 
 ## Docs & quirks
 
-- Real documentation lives in `docs/` (`INDEX.md`, `ARCHITECTURE.md`, `ASSET_MANAGEMENT.md`). README links to several release/QA reports that are **not present in the repo** — don't chase those links; check `docs/` instead.
+- Real documentation lives in `docs/` (`INDEX.md`, `ARCHITECTURE.md`, `ASSET_MANAGEMENT.md`). README images live in `docs/readme/` (banner, animated menu, Dark Hour).
 - `scripts/capture-viewports.mjs` and friends are ad-hoc Playwright screenshot tools; Playwright is not a dependency of this repo (the old workflow set `NODE_PATH` to a sibling project's `node_modules`). Skip them unless asked to update `screenshots/`.
