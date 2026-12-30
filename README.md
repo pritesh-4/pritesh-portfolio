@@ -73,8 +73,8 @@ The Dark Hour. Visit between 11 pm and 1 am and the calendar knows it too.
 - **Reduced motion** is one switch away.
 
 ```bash
-git clone https://github.com/pritesh-4/persona-3-reload-portfolio.git
-cd persona-3-reload-portfolio
+git clone https://github.com/pritesh-4/pritesh-portfolio.git
+cd pritesh-portfolio
 npm ci
 npm run dev      # Node 20.19+ or 22.12+
 ```
