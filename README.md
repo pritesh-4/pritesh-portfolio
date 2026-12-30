@@ -141,6 +141,15 @@ npm run preview -- --port 4173
 ### Production Deployment
 
 The repository includes `.github/workflows/deploy.yml` which deploys automatically to **GitHub Pages** on every push to `main`.
+
+**Cloudflare Workers** (static assets, configured in `cloudflare.config.ts`):
+
+```bash
+npx cf auth login               # once
+npm run deploy -- --dry-run     # build and check without uploading
+npm run deploy                  # build and publish
+```
+
 For manual deployment instructions on **Vercel**, **Netlify**, or **Custom Domains**, see [`PRODUCTION_DEPLOYMENT_GUIDE.md`](./PRODUCTION_DEPLOYMENT_GUIDE.md).
 
 ---

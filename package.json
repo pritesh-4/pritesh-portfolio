@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "tsc -b && vite build --base=/ && cf deploy dist"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "cf": "^1.4.0",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",

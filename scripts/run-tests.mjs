@@ -197,6 +197,14 @@ const vercelJson = fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8');
 assert('vercel.json includes SPA fallback rewrite', vercelJson.includes('/index.html'));
 assert('vercel.json specifies immutable asset cache-control', vercelJson.includes('immutable'));
 
+const cloudflareConfig = fs.readFileSync(path.join(rootDir, 'cloudflare.config.ts'), 'utf8');
+assert('cloudflare.config.ts serves index.html for SPA deep links', cloudflareConfig.includes("notFoundHandling: 'single-page-application'"));
+const cfHeaders = fs.readFileSync(path.join(rootDir, 'public', '_headers'), 'utf8');
+assert('Cloudflare _headers caches only hashed bundles as immutable', /\/assets\/:file\s+Cache-Control: [^\n]*immutable/.test(cfHeaders) && (cfHeaders.match(/immutable/g) || []).length === 1);
+const assetsIgnore = fs.readFileSync(path.join(rootDir, 'public', '.assetsignore'), 'utf8');
+assert('Cloudflare deploy never uploads the copyrighted local soundtrack', /^colour-your-night\.mp3\r?$/m.test(assetsIgnore));
+assert('No _redirects catch-all beside the Cloudflare SPA fallback', !fs.existsSync(path.join(rootDir, 'public', '_redirects')));
+
 const workflowYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'deploy.yml'), 'utf8');
 assert('GitHub Actions workflow runs on ubuntu-latest with Node 22', workflowYml.includes('node-version: 22'));
 assert('GitHub Actions workflow includes lint step', workflowYml.includes('npm run lint'));
