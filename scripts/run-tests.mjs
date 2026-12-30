@@ -54,13 +54,11 @@ expectedAudio.forEach((snd) => {
   assert(`Procedural audio asset present & valid: ${snd}`, exists);
 });
 
-const primaryBgm = path.join(publicAssets, 'audio', 'bgm', 'colour-your-night.mp3');
-if (fs.existsSync(primaryBgm)) {
-  const hasPrimaryBgm = fs.statSync(primaryBgm).size > 1000000;
-  assert(`Optional local OST soundtrack valid when present: bgm/colour-your-night.mp3 (${(fs.statSync(primaryBgm).size / (1024 * 1024)).toFixed(2)} MB)`, hasPrimaryBgm);
-} else {
-  assert('Optional local OST soundtrack absent (gitignored); fallback bgm-ambient-test.wav available', true);
-}
+const waltz = path.join(publicAssets, 'audio', 'bgm', 'grand-dark-waltz.mp3');
+assert('Main music track present & valid: bgm/grand-dark-waltz.mp3', fs.existsSync(waltz) && fs.statSync(waltz).size > 1000000);
+assert('Main music track is credited, as CC BY requires',
+  /Grand Dark Waltz Moderato.*Kevin MacLeod.*creativecommons\.org\/licenses\/by\/4\.0/.test(
+    fs.readFileSync(path.join(rootDir, 'src', 'data', 'systemConfig.ts'), 'utf8')));
 
 const ogImagePath = path.join(rootDir, 'public', 'og-image.png');
 assert('Original social share image public/og-image.png present & valid', fs.existsSync(ogImagePath) && fs.statSync(ogImagePath).size > 10000);
@@ -68,8 +66,7 @@ assert('No photo of the owner ships with the site', !fs.existsSync(path.join(roo
 
 // Every public asset referenced from src must exist on disk, and must be
 // resolved through assetUrl() so the relative build base works on subpath
-// deployments (GitHub Pages project sites). The optional local OST is the one
-// intentional absence; AudioProvider falls back at runtime.
+// deployments (GitHub Pages project sites).
 const srcDir = path.join(rootDir, 'src');
 const srcFiles = [];
 (function walk(dir) {
@@ -80,7 +77,6 @@ const srcFiles = [];
   }
 })(srcDir);
 
-const optionalAssets = new Set(['/assets/persona3/audio/bgm/colour-your-night.mp3']);
 const referencedAssets = new Set();
 for (const file of srcFiles) {
   for (const match of fs.readFileSync(file, 'utf8').matchAll(/['"](\/assets\/[^'"]+)['"]/g)) {
@@ -88,7 +84,7 @@ for (const file of srcFiles) {
   }
 }
 const missingAssets = [...referencedAssets].filter(
-  (url) => !optionalAssets.has(url) && !fs.existsSync(path.join(rootDir, 'public', url.replace(/^\//, '')))
+  (url) => !fs.existsSync(path.join(rootDir, 'public', url.replace(/^\//, '')))
 );
 assert('Every public asset referenced from src exists under public/', missingAssets.length === 0, missingAssets.join(', '));
 

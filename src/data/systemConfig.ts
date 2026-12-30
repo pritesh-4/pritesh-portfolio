@@ -9,7 +9,7 @@ export interface SystemSettings {
 
 export const DEFAULT_SYSTEM_SETTINGS: SystemSettings = {
   bgmEnabled: true,
-  bgmVolume: 0.35,
+  bgmVolume: 0.5,
   sfxEnabled: true,
   sfxVolume: 0.4,
   reducedMotion: false,
@@ -40,8 +40,8 @@ export function saveStoredSettings(settings: SystemSettings): void {
 export const SYSTEM_INFO = {
   engine: 'React 19 + Vite 8 + Framer Motion',
   developer: 'Pritesh Kumar Jena',
-  legalNotice: 'The key art on the title screen and the Persona page, and the Persona 3 Reload name, belong to SEGA / ATLUS. The tarot cards are the public-domain 1909 Rider-Waite deck drawn by Pamela Colman Smith, and the star chart is by Andreas Cellarius (1660); both are recoloured. This portfolio is an independent non-commercial personal tribute demonstrating frontend engineering capabilities.',
-  audioSpecs: 'Web Audio / HTMLAudio (22.05 kHz 16-bit WAV fallback)'
+  legalNotice: 'The key art on the title screen and the Persona page, and the Persona 3 Reload name, belong to SEGA / ATLUS. The tarot cards are the public-domain 1909 Rider-Waite deck drawn by Pamela Colman Smith, and the star chart is by Andreas Cellarius (1660); both are recoloured. The music is "Grand Dark Waltz Moderato" by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0), made quieter with fades added. This portfolio is an independent non-commercial personal tribute demonstrating frontend engineering capabilities.',
+  audioSpecs: 'Web Audio / HTMLAudio (MP3 music, 22.05 kHz 16-bit WAV effects)'
 };
 
 export const KEYBOARD_CONTROLS = [

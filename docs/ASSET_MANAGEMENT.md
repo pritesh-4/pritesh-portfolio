@@ -13,7 +13,7 @@ public/assets/
 ├── arcana/                 # Public-domain tarot cards, star chart, generated clouds
 └── persona3/
     ├── backgrounds/        # The one official picture: the key art
-    ├── audio/              # Procedural ambient loop and 5 UI sounds
+    ├── audio/              # Main music track, fallback ambient loop and 5 UI sounds
     └── manifests/          # Rights register
 ```
 
@@ -49,7 +49,7 @@ The cards are the 1909 Rider-Waite deck, drawn by Pamela Colman Smith. The chart
 ## 4. Audio Architecture & Rights Clearance
 
 ### A. Procedural Audio Test Suite (Approved for Website Use)
-All audio files bundled in the repository were generated via procedural mathematical synthesis (offline generation scripts are omitted from the distributed source tree):
+The WAV files in the repository were generated via procedural mathematical synthesis (offline generation scripts are omitted from the distributed source tree):
 - **Sample Rate**: 22,050 Hz
 - **Format**: 16-bit Linear PCM Mono WAV
 - **BGM Test Loop**: 24.0-second ambient chord progression (Am &bull; F &bull; G &bull; Em) with loop-boundary fading.
@@ -61,8 +61,9 @@ All audio files bundled in the repository were generated via procedural mathemat
   - `ui-transition.wav`: White-noise + descending sine sweep (0.48s)
 
 ### B. Strict Soundtrack Clearance Policy
-- **No Commercial Game Music is Distributed**: Commercial game recordings (*Burn My Dread*, *Color Your Night*, *When the Moon's Reaching Out Stars*) are protected by exclusive master recording and synchronization copyrights owned by ATLUS Co., Ltd. `public/assets/persona3/audio/bgm/colour-your-night.mp3` is gitignored so it is never tracked or shipped in version control.
-- **Automatic Fallback & Future Integration**: The audio registry ([`src/config/personaAssets.ts`](../src/config/personaAssets.ts)) and `AudioProvider` automatically fall back to the bundled original synthesized track (`bgm-ambient-test.wav`) when a local MP3 is absent at runtime and update UI track metadata accordingly.
+- **No Commercial Game Music is Distributed**: Commercial game recordings (*Burn My Dread*, *Color Your Night*, *When the Moon's Reaching Out Stars*) are protected by exclusive master recording and synchronization copyrights owned by ATLUS Co., Ltd. None is used. `colour-your-night.mp3` stays gitignored so a local copy can never ship.
+- **Main track**: "Grand Dark Waltz Moderato" by Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Grand%20Dark%20Waltz%20Moderato.mp3)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `grand-dark-waltz.mp3` is a 96 kbps copy, 7 dB quieter with 3-second fades. Keep the credit in `src/data/systemConfig.ts`: the licence requires it.
+- **Fallback**: `AudioProvider` plays `bgm-ambient-test.wav` if the main track cannot load, and updates the track name shown.
 
 ---
 
@@ -73,7 +74,7 @@ All audio files bundled in the repository were generated via procedural mathemat
 | **Tarot cards and star chart** | 10 WebP | Tracked | `PUBLIC DOMAIN` | Free to host and change. |
 | **Key Visual** | 1 PNG | Local | `PERMISSION REQUIRED` | SEGA press server assets; permissible for prototype evaluation. |
 | **Synthesized Audio** | 7 WAV | Local | `APPROVED FOR WEBSITE USE` | Original procedural synthesis; safe for public hosting. |
-| **Game Soundtrack** | 0 Tracked Files | Gitignored (Optional local playback) | `PERMISSION REQUIRED` | Excluded from Git/distribution; runtime defaults cleanly to synthesized ambient WAV when absent. |
+| **Music** | 1 MP3 | Tracked | `CC BY 4.0` | Free to host with the credit on the System page. |
 
 ---
 

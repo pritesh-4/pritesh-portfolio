@@ -95,7 +95,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
     const handlePause = () => setBgmPlaying(false);
 
     const handleLoadedMetadata = () => {
-      if (audio.src.includes('colour-your-night.mp3')) {
+      if (audio.src.includes('grand-dark-waltz.mp3')) {
         setTrackInfo({
           id: PERSONA_AUDIO.bgm.primary.id,
           name: PERSONA_AUDIO.bgm.primary.name,
@@ -111,11 +111,10 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
     };
 
     const handleError = () => {
-      // If optional primary track (colour-your-night.mp3) is not present locally,
-      // gracefully failover to the procedural ambient track and update displayed metadata honestly
-      if (audio.src.includes('colour-your-night.mp3')) {
+      // If the main track cannot load, gracefully failover to the procedural ambient track and update displayed metadata honestly
+      if (audio.src.includes('grand-dark-waltz.mp3')) {
         console.info(
-          '[AudioProvider] Optional track colour-your-night.mp3 not present; engaging original procedural ambient track.'
+          '[AudioProvider] Main track did not load; engaging original procedural ambient track.'
         );
         const fb = PERSONA_AUDIO.bgm.fallback;
         setTrackInfo({
@@ -128,7 +127,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
           isMissing: true,
           isFallback: true,
           errorMessage:
-            'Optional OST track not bundled in this build; playing original procedural ambient loop.',
+            'The main track did not load, so this is the original ambient loop.',
         });
         audio.src = fb.path;
         audio.load();

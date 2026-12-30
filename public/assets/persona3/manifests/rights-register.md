@@ -18,7 +18,7 @@ This repository contains:
 | **Promotional Key Visual** | 1 PNG | Present (Local) | **PERMISSION REQUIRED** | Official promotional assets from SEGA press server. Permitted for local reference and UI evaluation. |
 | **Synthesized Audio SFX** | 5 WAV | Present (Local) | **APPROVED FOR WEBSITE USE** | Original procedural audio created for this project. Safe for web hosting. |
 | **Ambient BGM Placeholder** | 2 WAV | Present (Local) | **APPROVED FOR WEBSITE USE** | Original 24-second ambient loop. Not Persona 3 music; safe for web hosting. |
-| **Official Persona 3 Reload OST** | 0 Files | Omitted (Policy) | **PERMISSION REQUIRED** | Strictly unbundled. Master & sync licensing required before distributing commercial game soundtrack tracks. |
+| **Main music track** | 1 MP3 | Tracked | **CC BY 4.0** | "Grand Dark Waltz Moderato" by Kevin MacLeod (incompetech.com). Free to host with credit. |
 
 ---
 

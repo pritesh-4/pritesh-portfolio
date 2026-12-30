@@ -54,16 +54,16 @@ export interface PersonaBgmTrack {
 export const PERSONA_AUDIO = {
   bgm: {
     primary: {
-      id: 'colour-your-night',
-      name: 'Colour Your Night',
-      artist: 'Atlus Sound Team (feat. Azumi Takahashi & Lotus Juice)',
-      album: 'Persona 3 Reload Original Soundtrack',
-      path: assetUrl('/assets/persona3/audio/bgm/colour-your-night.mp3'),
+      id: 'grand-dark-waltz',
+      name: 'Grand Dark Waltz Moderato',
+      artist: 'Kevin MacLeod (incompetech.com)',
+      album: 'Incompetech',
+      path: assetUrl('/assets/persona3/audio/bgm/grand-dark-waltz.mp3'),
       fallbackPath: assetUrl('/assets/persona3/audio/bgm/bgm-ambient-test.wav'),
-      durationSeconds: 228,
+      durationSeconds: 506,
       loop: true,
-      rightsStatus: 'optional-local-asset',
-      note: 'Optional local startup track. Automatically falls back to the original synthesized ambient track when omitted.'
+      rightsStatus: 'cc-by-4.0',
+      note: 'Quieter, re-encoded copy: the level is lowered in the file because iPhones ignore the volume a page sets.'
     } as PersonaBgmTrack,
     fallback: {
       id: 'ambient-test-bed',
@@ -75,7 +75,7 @@ export const PERSONA_AUDIO = {
       durationSeconds: 24,
       loop: true,
       rightsStatus: 'approved-for-website-use',
-      note: 'Original procedural ambient chord progression played when the optional external OST file is not present.'
+      note: 'Original procedural ambient chord progression played when the main track cannot load.'
     } as PersonaBgmTrack
   },
   sfx: {
