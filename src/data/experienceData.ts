@@ -226,4 +226,4 @@ export const EDUCATION = {
 } as const;
 
 export const RESUME_URL =
-  'https://drive.google.com/file/d/1GmxHQImCLP-AZtlD72_Ex-XqxM6zu1T3/view?usp=drive_link';
+  'https://drive.google.com/file/d/1X_nxXYlsSXZXPr19UmbgFYHWDhZaP7aH/view?usp=sharing';
