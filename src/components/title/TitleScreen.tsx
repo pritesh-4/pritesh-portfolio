@@ -24,7 +24,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   usePointerParallax(rootRef);
-  const { count, total } = useExploration();
+  const { count } = useExploration();
   const finePointer = useFinePointer();
 
   const handleEnter = useCallback(() => {
@@ -151,11 +151,6 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               >
                 <span className="title-prompt-text">
                   {count > 0 ? 'CONTINUE' : finePointer ? 'PRESS ENTER' : 'TAP TO START'}
-                  {count > 0 && (
-                    <span className="title-prompt-save">
-                      {count}/{total} <span className="sr-only">sections opened</span>
-                    </span>
-                  )}
                 </span>
               </RouteLink>
             </motion.div>

@@ -179,11 +179,6 @@
   transform: skewX(14deg);
 }
 
-.title-prompt-save {
-  font-size: 24px;
-  color: var(--mark);
-}
-
 /* Subtle CD Music Identity on Title Screen */
 .title-music-container {
   position: absolute;
